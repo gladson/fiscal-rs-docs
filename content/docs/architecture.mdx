@@ -32,7 +32,7 @@ O `fiscal-rs` é uma biblioteca Rust para emissão de documentos fiscais eletrô
 
 `} />
 
-O `fiscal-core` é o alicerce: tanto `fiscal-crypto` quanto `fiscal-sefaz` dependem dele, mas **não dependem um do outro**. Isso significa que um consumidor que não precisa de assinatura digital pode usar apenas `fiscal-core` + `fiscal-sefaz`, e vice-versa.
+O `fiscal-core` é o alicerce: tanto `fiscal-crypto` quanto `fiscal-sefaz` dependem dele, mas **não dependem um do outro**. Isso significa que um consumidor que não precisa de assinatura digital pode usar apenas `fiscal-core` + `fiscal-sefaz`, e vice-versa. O transporte HTTP usa Rustls com provider `ring`; o grafo desta entrega não inclui OpenSSL nem `native-tls`. A validação XSD é separada e usa `libxml` somente nesse papel.
 
 ## Arquitetura em Camadas
 

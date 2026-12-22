@@ -3,7 +3,7 @@ title: Certificados digitais
 description: Carregamento de certificados A1 e assinatura XML com RustCrypto (sem OpenSSL)
 ---
 
-O modulo `fiscal::certificate` fornece funcoes para carregar certificados digitais A1 (PFX/PKCS#12) e assinar documentos XML conforme o padrao da NF-e, usando criptografia RustCrypto 100% Rust — sem dependência de OpenSSL.
+O modulo `fiscal::certificate` fornece funcoes para carregar certificados digitais A1 (PFX/PKCS#12) e assinar documentos XML conforme o padrao da NF-e, usando as crates RustCrypto adotadas pelo projeto. O grafo verificado desta entrega não contém OpenSSL; isso não é uma alegação de pure-Rust integral do workspace, pois a validação XSD usa `libxml`.
 
 ## Carregando um certificado
 

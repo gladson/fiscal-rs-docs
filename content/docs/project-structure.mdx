@@ -44,7 +44,9 @@ O crate fachada não contém lógica própria — existe apenas para oferecer um
 
 ### `crates/fiscal-core/`
 
-Núcleo funcional puro — sem I/O, sem `unsafe`, sem dependência de OpenSSL ou rede.
+Núcleo funcional sem I/O de rede — sem dependência de OpenSSL ou `native-tls`.
+O workspace também oferece validação XSD opcional via `libxml`; isso não deve
+ser generalizado como uma promessa de pure-Rust integral.
 
 | Arquivo | Módulo | Descrição |
 |---------|--------|-----------|

@@ -91,7 +91,15 @@ Todos os jobs utilizam `actions/cache@v5` para cachear o registry do Cargo e o d
 
 ### Dependência de Sistema
 
-O `fiscal-rs` é **100% Rust** sem dependências nativas — o CI não precisa instalar OpenSSL, `libssl-dev` ou `pkg-config`.
+O grafo de transporte/assinatura verificado não contém OpenSSL nem `native-tls`:
+o transporte usa Rustls com provider `ring` e certificados/assinaturas usam
+RustCrypto. A validação XSD opcional usa `libxml`, portanto o projeto não deve
+ser descrito como pure-Rust integral nem como livre de dependências nativas em
+todos os alvos.
+
+O advisory `RUSTSEC-2026-0543` de `chrono` permanece pendente nesta versão em
+desenvolvimento. Não há supressão no `deny.toml`; uma migração major de
+`chrono` é somente uma possibilidade planejada e não integra este checkpoint.
 
 ---
 
