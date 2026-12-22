@@ -21,7 +21,10 @@ cargo add fiscal-sefaz   # comunicacao com SEFAZ
 
 ## Dependencias
 
-O `fiscal-rs` agora e **100% Rust** — sem dependencias nativas de sistema. Nao precisa instalar OpenSSL, `libssl-dev` ou `pkg-config`.
+O código de domínio e criptografia é Rust, e o grafo verificado desta entrega
+não inclui OpenSSL nem `native-tls`. A validação XSD opcional usa `libxml`; por
+isso, não trate o workspace inteiro como pure-Rust nem presuma que a instalação
+de dependências nativas seja desnecessária em todos os alvos.
 
 ## Exemplo rapido
 
@@ -85,4 +88,5 @@ println!("XML: {}", invoice.xml());
   <Card title="InvoiceBuilder" href="/docs/invoice-builder" />
   <Card title="Assinatura digital" href="/docs/certificate" />
   <Card title="Envio para SEFAZ" href="/docs/sefaz" />
+  <Card title="Validação RTC" href="/docs/rtc-validation" />
 </Cards>

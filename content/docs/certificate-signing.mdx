@@ -379,7 +379,11 @@ match sign_xml(&xml, &key, &cert) {
 
 ## Implementação interna (RustCrypto)
 
-O `fiscal-crypto` agora é 100% Rust, sem dependência de OpenSSL. A migração substituiu o parser ASN.1 manual e a assinatura via `openssl-sys` por crates do ecossistema RustCrypto:
+O `fiscal-crypto` usa as crates do ecossistema RustCrypto e não introduz
+OpenSSL no grafo desta entrega. A validação XSD permanece uma responsabilidade
+separada de `fiscal-xsd`, que usa `libxml`; portanto esta descrição não promete
+pure-Rust integral para todo o workspace. A migração substituiu o parser ASN.1
+manual e a assinatura via `openssl-sys` por crates do ecossistema RustCrypto:
 
 | Funcionalidade | Antes (OpenSSL) | Agora (RustCrypto) |
 |---|---|---|

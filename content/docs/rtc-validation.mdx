@@ -1,0 +1,140 @@
+---
+title: "RTC: validação de IBS/CBS, IS e XML"
+description: API verificada para os grupos RTC de NF-e/NFC-e, contratos Serde/TypeScript e limites da validação estrutural
+---
+
+Esta página descreve a API RTC disponível na versão em desenvolvimento do
+`fiscal-rs`. O escopo desta entrega é NF-e/NFC-e, geração de XML e validação
+estrutural PL_010; não é uma promessa de homologação SEFAZ, validade de
+assinatura digital, cálculo tributário completo ou publicação de uma versão.
+
+## Caminho validado
+
+Use `build_from_data` (ou o `InvoiceBuilder`) para gerar uma nota. Em cada item
+PL_010, `build_det` valida os grupos RTC antes de serializar o XML. Erros são
+propagados como `FiscalError`; nenhum XML parcial é devolvido pelo caminho
+verificado.
+
+```rust
+use fiscal_core::tax_ibs_cbs::{
+    GCredPresIbsZfmData, IbsCbsData, try_build_ibs_cbs_xml,
+};
+
+let zfm = GCredPresIbsZfmData::new("1", "100.00")
+    .compet_apur("2025-06");
+let data = IbsCbsData::new("000", "123456")
+    .g_cred_pres_ibs_zfm(zfm);
+
+data.validate()?;
+let xml = try_build_ibs_cbs_xml(&data)?;
+assert!(xml.contains("<competApur>2025-06</competApur>"));
+```
+
+`IbsCbsData::validate` verifica CST, `cClassTrib`, formatos decimais e as
+escolhas estruturais de `gIBSCBS`, monofásico, transferência, ajuste, crédito
+presumido, estorno e tributação regular/compra governamental. O grupo ZFM
+exige `competApur` não vazio no formato `YYYY-MM`, a partir de `2025-01`.
+
+## IS: bloco de valores completo
+
+No caminho PL_010, a presença de IS exige o bloco de valores completo. A base
+`vBCIS`, a alíquota `pIS` e o valor `vIS` devem estar presentes; `pISEspec` é
+opcional. `uTrib` e `qTrib`, quando usados, também formam um par.
+
+```rust
+use fiscal_core::tax_is::IsData;
+
+let is = IsData::new("000", "000001", "5.00")
+    .v_bc_is("100.00")
+    .p_is("5.00");
+is.validate()?;
+```
+
+`IsData::new("000", "000001", "5.00")` sem `vBCIS`/`pIS` é rejeitado antes
+de `build_is_xml`, com `FiscalError::MissingRequiredField { field: "IS.vBCIS" }`.
+O mesmo erro sobe por `build_det` e `build_from_data`. A função direta
+`build_is_xml -> String` permanece um helper de serialização legado; o fluxo
+principal usa a validação.
+
+## Contratos Serde e TypeScript
+
+`GCredPresIbsZfmData` preserva o contrato Rust existente:
+
+| Entrada JSON | Rust/Serde | Validação RTC |
+|---|---|---|
+| campo ausente | `compet_apur == None` | rejeitada quando o grupo ZFM é validado |
+| `"competApur": null` | `compet_apur == None` | rejeitada quando o grupo ZFM é validado |
+| `"competApur": "2025-06"` | `Some("2025-06")` | aceita se o restante for válido |
+
+O `#[serde(rename_all = "camelCase")]` mantém `competApur`,
+`tpCredPresIbsZfm` e `vCredPresIbsZfm`. A geração TS-RS observada com a versão
+12.0.1 produz:
+
+```ts
+export type GCredPresIbsZfmData = {
+  competApur: string | null;
+  tpCredPresIbsZfm: string;
+  vCredPresIbsZfm: string;
+};
+```
+
+A propriedade TypeScript é obrigatória e nullable por compatibilidade
+histórica; ela não deve ser trocada por uma propriedade opcional. A binding
+NAPI existente mantém `buildInvoice(config: any)` e
+`buildAndSignInvoice(config: any, privateKey: string, certificate: string)`.
+O `index.d.ts` NAPI não declara `GCredPresIbsZfmData`; não foi criada uma nova
+API tipada para isso. Um consumidor deve enviar o objeto camelCase e tratar a
+exceção NAPI quando a validação falhar:
+
+```ts
+import { buildInvoice } from '@fiscal-rs/node';
+
+try {
+  const result = buildInvoice(config); // config: any, formato InvoiceBuildData
+  console.log(result.xml, result.accessKey);
+} catch (error) {
+  // Exemplo observado: Required tax field "IS.vBCIS" is missing
+  console.error(error);
+}
+```
+
+## Escape XML
+
+Use o escape de texto para conteúdo de elementos e o escape de atributo para
+valores entre aspas. `escape_xml` preserva a semântica de texto; o helper
+`escape_xml_attr` também trata aspas e apóstrofos no contexto de atributo. Na
+binding NAPI, os nomes são `escapeXml` e `escapeXmlAttr`. Não concatene texto
+não escapado em XML e não use o escape de atributo como substituto de
+validação fiscal.
+
+## Certificados, transporte e XSD
+
+`fiscal-crypto` usa as crates RustCrypto existentes para PFX/PKCS#12 e
+assinatura XML-DSig. O transporte HTTP de `fiscal-sefaz` usa Rustls com o
+provider `ring`; o grafo resolvido desta entrega não contém `openssl`,
+`openssl-sys` ou `native-tls`. Isso descreve as dependências verificadas, não
+uma alegação de que todo o workspace seja pure-Rust: `fiscal-xsd` usa `libxml`
+somente para validar os schemas embutidos, e não para transporte ou assinatura.
+
+A validação XSD demonstra estrutura, ordem, cardinalidade e tipos do schema
+PL_010. Ela não demonstra regras de negócio da SEFAZ, vigência normativa fora
+do schema, cálculo tributário completo, certificado válido, assinatura
+criptográfica ou transmissão real.
+
+## Checks e limites atuais
+
+Os testes de RTC cobrem roundtrips Serde, validação ZFM/IS, propagação por
+`build_det`/`build_from_data` e binding NAPI com entrada JSON real. O gate
+adicional de Clippy do NAPI ainda lista avisos históricos do binding, incluindo
+`dead_code` dos exports NAPI, `too_many_arguments` e `match_str_case_mismatch`;
+essa verificação não é declarada verde. `cargo deny` continua pendente apenas
+por `RUSTSEC-2026-0543` em `chrono`; não há supressão, e uma eventual mudança
+major de `chrono` permanece apenas planejada.
+
+Os exemplos usados nesta página foram exercitados no checkout do código em
+desenvolvimento: `cargo test -p fiscal-core xml_builder::det::tests`, o teste
+de roundtrip Serde dedicado, `npm exec --yes --package=@napi-rs/cli -- napi
+build --platform --release`, uma chamada Node real a `buildInvoice` com JSON
+PL_010 e `npx --yes --package=typescript -- tsc --noEmit --skipLibCheck
+index.d.ts`. A chamada Node devolveu `Error: Required tax field "IS.vBCIS" is
+missing`; não houve chamada SEFAZ real nem alegação de homologação.
