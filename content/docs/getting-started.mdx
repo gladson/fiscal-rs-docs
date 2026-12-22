@@ -19,13 +19,12 @@ cargo add fiscal-crypto  # certificados e assinatura
 cargo add fiscal-sefaz   # comunicacao com SEFAZ
 ```
 
-## Dependencias do sistema
+## Dependencias
 
-O `fiscal-crypto` usa OpenSSL para assinatura digital. No Ubuntu/Debian:
-
-```bash
-sudo apt-get install libssl-dev pkg-config
-```
+O código de domínio e criptografia é Rust, e o grafo verificado desta entrega
+não inclui OpenSSL nem `native-tls`. A validação XSD opcional usa `libxml`; por
+isso, não trate o workspace inteiro como pure-Rust nem presuma que a instalação
+de dependências nativas seja desnecessária em todos os alvos.
 
 ## Exemplo rapido
 
@@ -89,4 +88,5 @@ println!("XML: {}", invoice.xml());
   <Card title="InvoiceBuilder" href="/docs/invoice-builder" />
   <Card title="Assinatura digital" href="/docs/certificate" />
   <Card title="Envio para SEFAZ" href="/docs/sefaz" />
+  <Card title="Validação RTC" href="/docs/rtc-validation" />
 </Cards>

@@ -3,7 +3,11 @@ title: "Bindings FFI: Uma Lib, Qualquer Linguagem"
 description: Estratégia de bindings FFI do fiscal-rs para Python, Node.js, WebAssembly e plataformas móveis
 ---
 
-O **fiscal-rs** é escrito em Rust, mas foi projetado desde o início para ser consumido por qualquer linguagem. A estratégia de FFI (_Foreign Function Interface_) permite que um único núcleo de alta performance sirva aplicações em Python, Node.js, navegadores web e aplicações móveis nativas.
+O **fiscal-rs** é escrito em Rust, mas a superfície de bindings deve ser tratada
+como integração em evolução. Nesta entrega, a binding NAPI existente é uma
+verificação adicional do workspace; Python, WebAssembly e mobile continuam
+planejados. A documentação não promete publicação, release ou suporte de
+produção para esses alvos.
 
 ## Por que Rust é ideal para FFI?
 
@@ -75,7 +79,9 @@ graph TB
 
 ## Bindings por linguagem
 
-A binding Node.js já está disponível no npm. As demais (Python, WebAssembly e mobile) estão planejadas.
+A binding Node.js existe no workspace via napi-rs; a publicação no npm não é
+afirmada nesta documentação. As demais (Python, WebAssembly e mobile) estão
+planejadas.
 
 ### Python via PyO3 (planejada)
 
@@ -149,7 +155,9 @@ print(f"XML: {resultado.xml}")
 ### Node.js via napi-rs
 
 <Callout type="info">
-A binding Node.js já está publicada como [`@fiscal-rs/node`](https://www.npmjs.com/package/@fiscal-rs/node) no npm (`npm install @fiscal-rs/node`), com binários pré-compilados para Linux, macOS e Windows (x64 e arm64).
+A binding Node.js existente é gerada com napi-rs. O pacote, a publicação e a
+distribuição de binários devem ser confirmados no repositório do código antes
+de serem tratados como disponibilidade de produto.
 </Callout>
 
 [napi-rs](https://napi.rs) gera addons nativos para Node.js com definições TypeScript automáticas. A performance é superior ao JavaScript puro para operações como geração de XML e cálculos fiscais.
@@ -195,8 +203,9 @@ pub fn build_invoice_xml(
 
 **Uso em TypeScript:**
 
-`buildInvoice` recebe um único objeto de configuração (campos em camelCase,
-equivalentes a `InvoiceBuildData`) e retorna `{ xml, accessKey }`. Enums são
+`buildInvoice` recebe um único objeto de configuração (`config: any`, campos em
+camelCase equivalentes a `InvoiceBuildData`) e retorna `{ xml, accessKey }`. O
+`index.d.ts` histórico não declara cada tipo de domínio RTC. Enums são
 strings em camelCase (`'nfe'`, `'homologation'`, `'simplesNacional'`) e
 valores monetários são inteiros em centavos.
 
@@ -357,7 +366,10 @@ fiscal-rs/
 | **Caso de uso** | Backend, scripts | Backend, API | Frontend web | Mobile (PDV) |
 
 <Callout type="warn">
-A binding Node.js (`@fiscal-rs/node`) já está publicada; as demais (Python, WASM, mobile) estão planejadas. A API Rust nativa (`fiscal-core`, `fiscal-crypto`, `fiscal-sefaz`) segue sendo a interface de referência. Contribuições para as bindings são bem-vindas!
+A API Rust nativa (`fiscal-core`, `fiscal-crypto`, `fiscal-sefaz`) segue sendo a
+interface de referência. A binding NAPI existente e as demais bindings devem
+ser tratadas como integração em desenvolvimento; publicação e release não são
+prometidos aqui.
 </Callout>
 
 <Cards>

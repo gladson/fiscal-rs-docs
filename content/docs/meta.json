@@ -22,6 +22,7 @@
     "modules",
     "types",
     "tax-engine",
+    "rtc-validation",
     "xml-generation",
     "utilities",
     "access-key",
