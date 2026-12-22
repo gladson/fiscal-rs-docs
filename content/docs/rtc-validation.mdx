@@ -131,10 +131,14 @@ essa verificação não é declarada verde. `cargo deny` continua pendente apena
 por `RUSTSEC-2026-0543` em `chrono`; não há supressão, e uma eventual mudança
 major de `chrono` permanece apenas planejada.
 
-Os exemplos usados nesta página foram exercitados no checkout do código em
-desenvolvimento: `cargo test -p fiscal-core xml_builder::det::tests`, o teste
-de roundtrip Serde dedicado, `npm exec --yes --package=@napi-rs/cli -- napi
-build --platform --release`, uma chamada Node real a `buildInvoice` com JSON
-PL_010 e `npx --yes --package=typescript -- tsc --noEmit --skipLibCheck
-index.d.ts`. A chamada Node devolveu `Error: Required tax field "IS.vBCIS" is
-missing`; não houve chamada SEFAZ real nem alegação de homologação.
+Os trechos Rust de RTC foram exercitados pelos testes
+`cargo test -p fiscal-core xml_builder::det::tests` e pelo teste dedicado de
+roundtrip Serde. Um consumidor TypeScript histórico também foi typechecked com
+`tsc --noEmit --skipLibCheck --strict`: `null` e string foram aceitos,
+enquanto a omissão foi rejeitada pela declaração obrigatória nullable. A
+binding real foi recompilada com `npm exec --yes --package=@napi-rs/cli -- napi
+build --platform --release` e `buildInvoice` foi chamada com JSON PL_010
+incompleto, devolvendo `Error: Required tax field "IS.vBCIS" is missing`.
+O exemplo TypeScript completo de uma nota válida permanece ilustrativo e não é
+declarado como execução integral; não houve chamada SEFAZ real nem alegação de
+homologação.
