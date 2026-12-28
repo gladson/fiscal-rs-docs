@@ -1,0 +1,22 @@
+---
+title: NFS-e
+description: Escopo das integrações nacional, municipal e Via
+---
+
+## NFS-e Nacional
+
+O crate [`fiscalbr-nfse`](https://crates.io/crates/fiscalbr-nfse) modela a Declaração de Prestação de Serviço (DPS) no leiaute 1.01, incluindo tipos e construção de XML. Ele não representa, sozinho, um cliente nacional completo.
+
+A infraestrutura HTTP/mTLS disponível no projeto é opcional e parcial. Ela valida o transporte configurado, mas não promete endpoints, credenciais, disponibilidade de provedor ou homologação. Faça a validação final com a documentação oficial do serviço e o ambiente que sua organização utiliza.
+
+## NFS-e municipal
+
+[`fiscalbr-nfse-mun`](https://crates.io/crates/fiscalbr-nfse-mun) fornece uma interface por provedor para implementações municipais, incluindo integrações específicas documentadas no crate. A cobertura não é uniforme entre municípios; consulte a referência da API antes de assumir um provedor.
+
+## NFS-e Via
+
+[`fiscalbr-nfse-via`](https://crates.io/crates/fiscalbr-nfse-via) é experimental. O leiaute, eventos, cálculo e cliente REST disponíveis não constituem validação no Ambiente Nacional nem garantia de aceitação fiscal.
+
+## Leiautes e versões
+
+Use a versão do crate publicada no [crates.io](https://crates.io/search?q=fiscalbr-nfse) e confira os schemas e changelogs correspondentes. Não misture APIs de `master` com exemplos de uma release sem conferir a versão.

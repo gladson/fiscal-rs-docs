@@ -1,6 +1,6 @@
 ---
 title: Primeiros passos
-description: Como instalar e usar o fiscal-rs no seu projeto
+description: Como instalar e usar o fiscalbr no seu projeto
 ---
 
 ## Instalacao
@@ -8,15 +8,15 @@ description: Como instalar e usar o fiscal-rs no seu projeto
 Adicione o crate ao seu projeto:
 
 ```bash
-cargo add fiscal
+cargo add fiscalbr
 ```
 
-O crate `fiscal` e uma facade que re-exporta todos os sub-crates. Se precisar de apenas uma parte, pode usar os crates individuais:
+O crate `fiscalbr` é a fachada que reexporta os componentes principais. Se precisar de apenas uma parte, use os crates individuais:
 
 ```bash
-cargo add fiscal-core    # tipos, calculos, builder XML
-cargo add fiscal-crypto  # certificados e assinatura
-cargo add fiscal-sefaz   # comunicacao com SEFAZ
+cargo add fiscalbr-core    # tipos, cálculos, builder XML
+cargo add fiscalbr-crypto  # certificados e assinatura
+cargo add fiscalbr-sefaz   # comunicação com SEFAZ
 ```
 
 ## Dependencias
@@ -26,7 +26,7 @@ não inclui OpenSSL nem `native-tls`. A validação XSD opcional usa `libxml`; p
 isso, não trate o workspace inteiro como pure-Rust nem presuma que a instalação
 de dependências nativas seja desnecessária em todos os alvos.
 
-## Exemplo rapido
+## Exemplo mínimo
 
 ```rust
 use fiscal::types::*;
@@ -82,7 +82,11 @@ println!("Chave de acesso: {}", invoice.access_key());
 println!("XML: {}", invoice.xml());
 ```
 
-## Proximos passos
+## Limites de escopo
+
+Os exemplos de construção e assinatura são locais. A transmissão exige configuração própria, certificado válido e ambiente autorizado; não use os exemplos como indicação de homologação fiscal. NFS-e Nacional, NFS-e Via e IBS/CBS têm páginas e crates separados, com recursos experimentais claramente marcados.
+
+## Próximos passos
 
 <Cards>
   <Card title="InvoiceBuilder" href="/docs/invoice-builder" />

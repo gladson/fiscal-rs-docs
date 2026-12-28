@@ -1,0 +1,28 @@
+---
+title: Matriz de pacotes
+description: Crates e versões publicadas do workspace
+---
+
+As versões abaixo foram conferidas no crates.io durante a revisão desta documentação. Recursos presentes apenas em `master` ou em pull requests podem mudar antes de uma release.
+
+O README específico de `fiscalbr-nfse` está sendo entregue separadamente pelo autor do PR33; esta página não antecipa sua integração no `master`.
+
+| Pacote | Versão publicada | Escopo |
+|---|---:|---|
+| [`fiscalbr`](https://crates.io/crates/fiscalbr) | 0.8.4 | Fachada NF-e/NFC-e |
+| [`fiscalbr-core`](https://crates.io/crates/fiscalbr-core) | 0.7.5 | Tipos, cálculos e XML |
+| [`fiscalbr-crypto`](https://crates.io/crates/fiscalbr-crypto) | 0.5.3 | Certificados e assinatura |
+| [`fiscalbr-sefaz`](https://crates.io/crates/fiscalbr-sefaz) | 0.7.4 | Transporte e respostas SEFAZ |
+| [`fiscalbr-cte`](https://crates.io/crates/fiscalbr-cte) | 0.1.5 | CT-e, CT-e OS, GTV-e e BP-e |
+| [`fiscalbr-mdfe`](https://crates.io/crates/fiscalbr-mdfe) | 0.1.4 | MDF-e |
+| [`fiscalbr-nfse`](https://crates.io/crates/fiscalbr-nfse) | 0.1.5 | NFS-e Nacional DPS 1.01 |
+| [`fiscalbr-nfse-mun`](https://crates.io/crates/fiscalbr-nfse-mun) | 0.1.4 | Provedores municipais |
+| [`fiscalbr-nfse-via`](https://crates.io/crates/fiscalbr-nfse-via) | 0.1.1 | NFS-e Via experimental |
+| [`fiscalbr-ibscbs`](https://crates.io/crates/fiscalbr-ibscbs) | 0.1.0 | IBS/CBS experimental |
+| [`fiscalbr-xsd`](https://crates.io/crates/fiscalbr-xsd) | 0.1.2 | Validação XSD opcional |
+
+O pacote N-API publicado no npm é [`@immensa3g/fiscalbr`](https://www.npmjs.com/package/@immensa3g/fiscalbr), versão 0.8.4, com os binários listados em [Plataformas e N-API](/docs/platforms). O pacote npm não é um crate adicional desta tabela.
+
+### Recursos em evolução
+
+`calcularIbsCbs`, `conferirNfe` e `conferirNfse` são APIs experimentais quando expostas pelo binding. A presença em `master` não altera a versão publicada. Faturamento direto sem ST está na release 0.8.4; alterações posteriores de MEI e FCP-ST devem ser tratadas como `master` até nova release.
