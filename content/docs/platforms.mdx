@@ -1,0 +1,16 @@
+---
+title: Plataformas e N-API
+description: Plataformas publicadas para o binding Node.js
+---
+
+O pacote Node.js publicado é [`@immensa3g/fiscalbr`](https://www.npmjs.com/package/@immensa3g/fiscalbr). Na versão 0.8.4, os binários publicados incluem:
+
+| Plataforma | Pacote |
+|---|---|
+| Linux x64 GNU | [`@immensa3g/fiscalbr-linux-x64-gnu`](https://www.npmjs.com/package/@immensa3g/fiscalbr-linux-x64-gnu) |
+| Linux ARM64 GNU | [`@immensa3g/fiscalbr-linux-arm64-gnu`](https://www.npmjs.com/package/@immensa3g/fiscalbr-linux-arm64-gnu) |
+| Windows x64 MSVC | [`@immensa3g/fiscalbr-win32-x64-msvc`](https://www.npmjs.com/package/@immensa3g/fiscalbr-win32-x64-msvc) |
+
+Os pacotes de plataforma são selecionados pelo pacote principal. A lista acima descreve os artefatos publicados verificados para 0.8.4; outras combinações de sistema operacional, arquitetura ou toolchain não devem ser presumidas.
+
+O MSRV da biblioteca Rust e os requisitos de build do binding N-API são responsabilidades diferentes. Consulte o `Cargo.toml` e a documentação do pacote da versão usada; a publicação de um binário não promete que o ambiente local consiga compilar todas as dependências nativas.
