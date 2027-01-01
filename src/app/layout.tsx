@@ -9,8 +9,8 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: 'fiscal-rs',
-    template: '%s | fiscal-rs',
+    default: 'FiscalBR',
+    template: '%s | FiscalBR',
   },
   description: 'Biblioteca Rust de alta performance para documentos fiscais brasileiros (NF-e / NFC-e)',
   icons: {
@@ -22,10 +22,10 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
-    title: 'fiscal-rs',
+    title: 'FiscalBR',
     description: 'Biblioteca Rust de alta performance para documentos fiscais brasileiros (NF-e / NFC-e)',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
-    siteName: 'fiscal-rs',
+    siteName: 'FiscalBR',
   },
 };
 
@@ -33,7 +33,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="pt-BR" className={inter.className} suppressHydrationWarning>
       <body className="flex flex-col min-h-screen">
-        <RootProvider>{children}</RootProvider>
+        <RootProvider search={{ options: { type: 'static', api: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/api/search/` } }}>{children}</RootProvider>
       </body>
     </html>
   );
