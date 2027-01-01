@@ -24,3 +24,5 @@ A release FiscalBR 0.8.6 exige Rust 1.88. Cada pacote tem versão própria; a fa
 O binding Node.js publicado é [`@immensa3g/fiscalbr`](https://www.npmjs.com/package/@immensa3g/fiscalbr) 0.8.6. `fiscal-napi` é membro interno do workspace, não outro pacote Cargo publicado. Linux x64 GNU, Linux ARM64 GNU e Windows x64 MSVC têm pacotes binários declarados. A presença de uma API não comprova homologação ou paridade entre plataformas.
 
 `fiscalbr-ini` habilita por padrão as features `nfe`, `mdfe`, `nfse` e `nfse-mun`. `fiscalbr-xsd` habilita esquemas por feature e usa libxml. O cliente nacional NFS-e usa a feature opcional `national-client` e é experimental.
+
+Em `fiscalbr-nfse-mun` 0.1.6 e `fiscalbr-nfse-via` 0.1.3, a feature `client` é opcional e não está habilitada por padrão. Ela disponibiliza os clientes e provedores de transporte; os tipos e construtores locais disponíveis não exigem essa feature. Veja a [configuração para NFS-e](./nfse).
