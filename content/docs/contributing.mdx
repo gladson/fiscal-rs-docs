@@ -1,9 +1,9 @@
 ---
 title: Contribuindo
-description: Como contribuir com o fiscal-rs — setup, padrões de código, commits e fluxo de release
+description: Como contribuir com o FiscalBR — setup, padrões de código, commits e fluxo de release
 ---
 
-Contribuições são bem-vindas! Este guia cobre tudo o que você precisa para contribuir com o **fiscal-rs**: desde o fork inicial até o merge do seu Pull Request.
+Contribuições são bem-vindas! Este guia cobre tudo o que você precisa para contribuir com o **FiscalBR**: desde o fork inicial até o merge do seu Pull Request.
 
 ## Visão geral do fluxo
 
@@ -39,7 +39,7 @@ cd fiscal-rs
 
 ### 2. Toolchain Rust
 
-O projeto usa a edition 2024 com MSRV 1.85. Recomendamos o toolchain stable mais recente:
+O projeto usa a edition 2024 com MSRV 1.88. Recomendamos o toolchain stable mais recente:
 
 ```bash
 rustup update stable
@@ -105,7 +105,7 @@ cargo fmt --all
 Clippy roda com `-D warnings` — qualquer warning é tratado como erro. A configuração em `clippy.toml`:
 
 ```toml
-msrv = "1.85"
+msrv = "1.88"
 cognitive-complexity-threshold = 30
 ```
 
@@ -132,7 +132,7 @@ cargo deny check
 
 ### Testes
 
-O fiscal-rs tem 640+ testes portados 1:1 da implementação PHP de referência. Toda contribuição deve incluir testes:
+Inclua testes apropriados à alteração:
 
 ```bash
 # Rodar todos os testes
@@ -267,7 +267,7 @@ flowchart LR
 |---|---|---|
 | Formatação | `cargo fmt --check` | Código formatado consistentemente |
 | Lints | `cargo clippy --all-targets --all-features -- -D warnings` | Sem warnings ou anti-patterns |
-| Testes | `cargo nextest run --all-features` | Todos os 640+ testes passam |
+| Testes | `cargo nextest run --all-features` | Os testes selecionados passam |
 | Doc-tests | `cargo test --doc` | Exemplos da documentação compilam |
 | Documentação | `cargo doc --no-deps --all-features` | Docs geram sem erros |
 | Cobertura | `cargo llvm-cov nextest --lcov` | Relatório enviado ao Codecov |

@@ -1,6 +1,6 @@
 ---
 title: Tratamento de Erros
-description: Como o fiscal-rs modela, propaga e permite tratar erros fiscais de forma idiomática em Rust com o enum FiscalError e o padrão Result.
+description: Como o FiscalBR modela, propaga e permite tratar erros fiscais de forma idiomática em Rust com o enum FiscalError e o padrão Result.
 ---
 
 O `fiscal-rs` adota o padrão idiomático de Rust para tratamento de erros: **todas** as funções públicas retornam `Result<T, FiscalError>`. Não há panics, unwraps ocultos ou exceções -- todo erro possível é representado como uma variante tipada do enum `FiscalError`.

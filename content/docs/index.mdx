@@ -1,49 +1,23 @@
 ---
-title: fiscal-rs
-description: Biblioteca Rust para documentos fiscais brasileiros
+title: FiscalBR
+description: Biblioteca para documentos fiscais brasileiros
 ---
 
-**fiscal-rs** é um workspace Rust para documentos fiscais brasileiros. O projeto mantém geração de XML, tipos fiscais, assinatura digital e integrações de transporte; cada crate e cada versão publicada têm escopo próprio.
+**FiscalBR** reúne bibliotecas Rust para documentos fiscais brasileiros. Os pacotes incluem construção e leitura de XML, assinatura, integrações de transporte, cálculos e representações auxiliares. A disponibilidade varia por documento e serviço.
 
-## Funcionalidades
+A fachada `fiscalbr` cobre NF-e e NFC-e e reexporta core, certificados e SEFAZ. CT-e, MDF-e, NFS-e, IBS/CBS, INI, PDF e XSD estão em pacotes próprios. Consulte [Documentos e limites](./documentos) e a [matriz de versões](./package-matrix). Recursos experimentais e perfis municipais não validados não devem ser confundidos com homologação.
 
-- Geração de XML de NF-e e NFC-e (modelo 55 e 65)
-- Assinatura digital com certificado A1 (PFX/PKCS#12)
-- Comunicação com os webservices SEFAZ (autorização, consulta, inutilização, eventos)
-- Validação de GTIN, CPF, CNPJ, NCM, CFOP
-- Contingência (SVC-AN, SVC-RS)
-- QR Code para NFC-e
-- Conversão TXT para XML
-- NFS-e Nacional (DPS 1.01) e integrações municipais em crates separados
-- Cálculos experimentais de IBS/CBS/RTC
-
-O workspace não deve ser interpretado como um cliente nacional completo. A infraestrutura HTTP/mTLS da NFS-e Nacional é opcional e parcial; não há promessa de homologação, credenciais ou disponibilidade de cada provedor.
-
-## Instalacao
+## Instalação
 
 ```bash
-cargo add fiscal
+cargo add fiscalbr
 ```
 
-## Estrutura de Crates
-
-| Crate | Descricao |
-|-------|-----------|
-| `fiscalbr-core` | Tipos, cálculos fiscais e builder XML |
-| `fiscalbr-crypto` | Certificados digitais e assinatura XML |
-| `fiscalbr-sefaz` | URLs SEFAZ, builders de request e cliente assíncrono |
-| `fiscalbr-nfse` | Tipos e builder da NFS-e Nacional DPS 1.01 |
-| `fiscalbr-nfse-via` | NFS-e Via experimental |
-| `fiscalbr-nfse-mun` | Interface de provedores municipais |
-| `fiscalbr-ibscbs` | Cálculos IBS/CBS experimentais |
-| `fiscalbr-cte`, `fiscalbr-mdfe` | CT-e/BP-e e MDF-e |
-| `fiscalbr-xsd` | Validação XSD opcional |
-| `fiscal-napi` | Binding N-API do workspace |
-| `fiscalbr` | Crate fachada |
+O nome da biblioteca em Rust é `fiscal`. A versão 0.8.6 declara Rust 1.88. Para Node.js, o pacote publicado é `@immensa3g/fiscalbr`.
 
 <Cards>
   <Card title="Primeiros passos" href="/docs/getting-started" />
-  <Card title="InvoiceBuilder" href="/docs/invoice-builder" />
-  <Card title="Certificados" href="/docs/certificate" />
-  <Card title="API Reference (docs.rs)" href="https://docs.rs/fiscalbr" />
+  <Card title="Documentos e limites" href="/docs/documentos" />
+  <Card title="Pacotes e versões" href="/docs/package-matrix" />
+  <Card title="Referência Rust" href="https://docs.rs/fiscalbr" />
 </Cards>

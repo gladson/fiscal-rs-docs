@@ -5,17 +5,29 @@ description: Escopo das integrações nacional, municipal e Via
 
 ## NFS-e Nacional
 
-O crate [`fiscalbr-nfse`](https://crates.io/crates/fiscalbr-nfse) modela a Declaração de Prestação de Serviço (DPS) no leiaute 1.01, incluindo tipos e construção de XML. Ele não representa, sozinho, um cliente nacional completo.
+O crate [`fiscalbr-nfse`](https://crates.io/crates/fiscalbr-nfse) modela a Declaração de Prestação de Serviço (DPS) nos leiautes 1.01 e 1.02, incluindo tipos e construção de XML. Ele não representa, sozinho, um cliente nacional completo.
 
 A infraestrutura HTTP/mTLS disponível no projeto é opcional e parcial. Ela valida o transporte configurado, mas não promete endpoints, credenciais, disponibilidade de provedor ou homologação. Faça a validação final com a documentação oficial do serviço e o ambiente que sua organização utiliza.
 
 ## NFS-e municipal
 
-[`fiscalbr-nfse-mun`](https://crates.io/crates/fiscalbr-nfse-mun) fornece uma interface por provedor para implementações municipais, incluindo integrações específicas documentadas no crate. A cobertura não é uniforme entre municípios; consulte a referência da API antes de assumir um provedor.
+[`fiscalbr-nfse-mun`](https://crates.io/crates/fiscalbr-nfse-mun) contém tipos e construtores locais, como `fiscal_nfse_mun::abrasf::build_gerar_nfse`, disponíveis sem a feature `client`. Para usar os provedores e o transporte, habilite `client`; ela também disponibiliza `MunicipalProvider` e o registro `registry`. A cobertura não é uniforme entre municípios; consulte a [referência da API](https://docs.rs/fiscalbr-nfse-mun/0.1.6/fiscal_nfse_mun/) antes de assumir um provedor.
 
 ## NFS-e Via
 
-[`fiscalbr-nfse-via`](https://crates.io/crates/fiscalbr-nfse-via) é experimental. O leiaute, eventos, cálculo e cliente REST disponíveis não constituem validação no Ambiente Nacional nem garantia de aceitação fiscal.
+[`fiscalbr-nfse-via`](https://crates.io/crates/fiscalbr-nfse-via) é experimental. Tipos, cálculo e construtores locais, como `fiscal_nfse_via::build_nfse_via_xml`, estão disponíveis sem `client`; o módulo `fiscal_nfse_via::cliente` de transporte REST exige essa feature. A implementação não foi validada no Ambiente Nacional e não garante aceitação fiscal; as rotas e os campos do cliente ainda precisam de confirmação.
+
+## Habilitar os clientes
+
+Em ambas as versões abaixo, `client` é opcional e fica desabilitada por padrão. Para usar o transporte, inclua no `Cargo.toml`:
+
+```toml
+[dependencies]
+fiscalbr-nfse-mun = { version = "0.1.6", features = ["client"] }
+fiscalbr-nfse-via = { version = "0.1.3", features = ["client"] }
+```
+
+Os nomes de importação Rust são `fiscal_nfse_mun` e `fiscal_nfse_via`. A habilitação da feature não comprova homologação nem disponibilidade dos serviços.
 
 ## Leiautes e versões
 

@@ -25,9 +25,9 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
       <div className="flex flex-row gap-2 items-center border-b pb-6">
-        <MarkdownCopyButton markdownUrl={`${page.url}.mdx`} />
+        <MarkdownCopyButton markdownUrl={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${page.slugs.length ? `/llms.mdx/docs/${page.slugs.join("/")}` : "/llms-index.txt"}`} />
         <ViewOptionsPopover
-          markdownUrl={`${page.url}.mdx`}
+          markdownUrl={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${page.slugs.length ? `/llms.mdx/docs/${page.slugs.join("/")}` : "/llms-index.txt"}`}
           githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${page.path}`}
         />
       </div>
@@ -55,6 +55,7 @@ export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): P
   return {
     title: page.data.title,
     description: page.data.description,
+    alternates: { canonical: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${page.url}/` },
     openGraph: {
       images: getPageImage(page).url,
     },

@@ -29,57 +29,68 @@ de dependências nativas seja desnecessária em todos os alvos.
 ## Exemplo mínimo
 
 ```rust
-use fiscal::types::*;
+use fiscal::FiscalError;
+use fiscal::newtypes::{Cents, IbgeCode, Rate};
+use fiscal::types::{
+    InvoiceItemData, InvoiceModel, IssuerData, PaymentData, RecipientData, SefazEnvironment,
+    TaxRegime,
+};
 use fiscal::xml_builder::InvoiceBuilder;
 
-// Criar o emissor
-let issuer = IssuerData::new(
-    "25028332000105",   // CNPJ
-    "140950881119",     // IE
-    "Minha Empresa",
-    TaxRegime::Normal,  // CRT
-    "35",               // UF (SP)
-    "3550308",          // cod. municipio
-    "Rua Principal",
-    "100",
-    "Centro",
-    "SAO PAULO",
-    "01000000",
-);
+fn main() -> Result<(), FiscalError> {
+    let emitente = IssuerData::new(
+        "12345678000195",
+        "123456789012",
+        "Minha Empresa Ltda",
+        TaxRegime::SimplesNacional,
+        "SP",
+        IbgeCode("3550308".to_string()),
+        "Sao Paulo",
+        "Rua Principal",
+        "100",
+        "Centro",
+        "01001000",
+    );
 
-// Criar item
-let item = InvoiceItemData::new(
-    "001",               // codigo produto
-    "Produto Teste",     // descricao
-    "18069000",          // NCM
-    "5102",              // CFOP
-    "UN",                // unidade
-    1000,                // quantidade (x1000)
-    10000,               // valor unitario em centavos
-    10000,               // valor total em centavos
-    "00",                // CST ICMS
-    1800,                // aliquota ICMS (18.00%)
-    10000,               // base ICMS
-    "01",                // CST PIS
-    "01",                // CST COFINS
-);
+    let destinatario = RecipientData::new("12345678909", "Maria da Silva")
+        .street("Rua das Flores")
+        .street_number("200")
+        .district("Centro")
+        .city_code(IbgeCode("3550308".to_string()))
+        .city_name("Sao Paulo")
+        .state_code("SP")
+        .zip_code("01002000");
 
-// Construir a NF-e
-let invoice = InvoiceBuilder::new(
-    issuer,
-    SefazEnvironment::Homologation,
-    InvoiceModel::NFe,
-)
-.series(1)
-.invoice_number(1)
-.operation_nature("VENDA")
-.add_item(item)
-.payments(vec![PaymentData::new("01", 10000)])
-.build()
-.expect("falha ao construir NF-e");
+    let item = InvoiceItemData::new(
+        1,                 // número do item
+        "001",             // código do produto
+        "Produto de teste",
+        "18069000",        // NCM
+        "5102",            // CFOP
+        "UN",
+        1.0,               // quantidade
+        Cents(10000),      // preço unitário
+        Cents(10000),      // total do item
+        "102",             // CSOSN (Simples Nacional)
+        Rate(0),           // alíquota de ICMS
+        Cents(0),          // valor de ICMS
+        "99",              // CST do PIS
+        "99",              // CST da COFINS
+    );
 
-println!("Chave de acesso: {}", invoice.access_key());
-println!("XML: {}", invoice.xml());
+    let nota = InvoiceBuilder::new(emitente, SefazEnvironment::Homologation, InvoiceModel::Nfe)
+        .series(1)
+        .invoice_number(1)
+        .operation_nature("VENDA")
+        .recipient(destinatario)
+        .add_item(item)
+        .payments(vec![PaymentData::new("01", Cents(10000))]) // 01 = dinheiro
+        .build()?;
+
+    println!("Chave de acesso: {}", nota.access_key());
+    println!("{}", nota.xml());
+    Ok(())
+}
 ```
 
 ## Limites de escopo

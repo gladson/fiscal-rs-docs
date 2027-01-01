@@ -1,28 +1,28 @@
 ---
-title: Matriz de pacotes
-description: Crates e versões publicadas do workspace
+title: Pacotes e versões
+description: Pacotes publicados e seus nomes de importação
 ---
 
-As versões abaixo foram conferidas no crates.io durante a revisão desta documentação. Recursos presentes apenas em `master` ou em pull requests podem mudar antes de uma release.
+A release FiscalBR 0.8.6 exige Rust 1.88. Cada pacote tem versão própria; a fachada `fiscal` reexporta core, certificado e SEFAZ, não todos os crates.
 
-O README específico de `fiscalbr-nfse` está sendo entregue separadamente pelo autor do PR33; esta página não antecipa sua integração no `master`.
+| Pacote Cargo | Import Rust | Versão | Escopo |
+|---|---|---:|---|
+| [fiscalbr](https://crates.io/crates/fiscalbr) | `fiscal` | 0.8.6 | fachada core, certificado e SEFAZ |
+| [fiscalbr-core](https://crates.io/crates/fiscalbr-core) | `fiscal_core` | 0.7.7 | NF-e/NFC-e, tipos, XML e parsers |
+| [fiscalbr-crypto](https://crates.io/crates/fiscalbr-crypto) | `fiscal_crypto` | 0.5.5 | certificados A1 e assinatura |
+| [fiscalbr-sefaz](https://crates.io/crates/fiscalbr-sefaz) | `fiscal_sefaz` | 0.7.6 | transporte e respostas |
+| [fiscalbr-cte](https://crates.io/crates/fiscalbr-cte) | `fiscal_cte` | 0.1.7 | CT-e 4.00 e documentos correlatos |
+| [fiscalbr-mdfe](https://crates.io/crates/fiscalbr-mdfe) | `fiscal_mdfe` | 0.1.6 | MDF-e 3.00 |
+| [fiscalbr-nfse](https://crates.io/crates/fiscalbr-nfse) | `fiscal_nfse` | 0.1.7 | DPS nacional 1.01 e 1.02 |
+| [fiscalbr-nfse-mun](https://crates.io/crates/fiscalbr-nfse-mun) | `fiscal_nfse_mun` | 0.1.6 | provedores municipais |
+| [fiscalbr-nfse-via](https://crates.io/crates/fiscalbr-nfse-via) | `fiscal_nfse_via` | 0.1.3 | NFS-e Via experimental |
+| [fiscalbr-ibscbs](https://crates.io/crates/fiscalbr-ibscbs) | `fiscal_ibscbs` | 0.1.2 | cálculo IBS/CBS experimental |
+| [fiscalbr-xsd](https://crates.io/crates/fiscalbr-xsd) | `fiscal_xsd` | 0.1.4 | validação XSD opt-in |
+| [fiscalbr-ini](https://crates.io/crates/fiscalbr-ini) | `fiscal_ini` | 0.1.0 | leitura INI |
+| [fiscalbr-pdf](https://crates.io/crates/fiscalbr-pdf) | `fiscal_pdf` | 0.1.0 | representações auxiliares em PDF |
 
-| Pacote | Versão publicada | Escopo |
-|---|---:|---|
-| [`fiscalbr`](https://crates.io/crates/fiscalbr) | 0.8.4 | Fachada NF-e/NFC-e |
-| [`fiscalbr-core`](https://crates.io/crates/fiscalbr-core) | 0.7.5 | Tipos, cálculos e XML |
-| [`fiscalbr-crypto`](https://crates.io/crates/fiscalbr-crypto) | 0.5.3 | Certificados e assinatura |
-| [`fiscalbr-sefaz`](https://crates.io/crates/fiscalbr-sefaz) | 0.7.4 | Transporte e respostas SEFAZ |
-| [`fiscalbr-cte`](https://crates.io/crates/fiscalbr-cte) | 0.1.5 | CT-e, CT-e OS, GTV-e e BP-e |
-| [`fiscalbr-mdfe`](https://crates.io/crates/fiscalbr-mdfe) | 0.1.4 | MDF-e |
-| [`fiscalbr-nfse`](https://crates.io/crates/fiscalbr-nfse) | 0.1.5 | NFS-e Nacional DPS 1.01 |
-| [`fiscalbr-nfse-mun`](https://crates.io/crates/fiscalbr-nfse-mun) | 0.1.4 | Provedores municipais |
-| [`fiscalbr-nfse-via`](https://crates.io/crates/fiscalbr-nfse-via) | 0.1.1 | NFS-e Via experimental |
-| [`fiscalbr-ibscbs`](https://crates.io/crates/fiscalbr-ibscbs) | 0.1.0 | IBS/CBS experimental |
-| [`fiscalbr-xsd`](https://crates.io/crates/fiscalbr-xsd) | 0.1.2 | Validação XSD opcional |
+O binding Node.js publicado é [`@immensa3g/fiscalbr`](https://www.npmjs.com/package/@immensa3g/fiscalbr) 0.8.6. `fiscal-napi` é membro interno do workspace, não outro pacote Cargo publicado. Linux x64 GNU, Linux ARM64 GNU e Windows x64 MSVC têm pacotes binários declarados. A presença de uma API não comprova homologação ou paridade entre plataformas.
 
-O pacote N-API publicado no npm é [`@immensa3g/fiscalbr`](https://www.npmjs.com/package/@immensa3g/fiscalbr), versão 0.8.4, com os binários listados em [Plataformas e N-API](/docs/platforms). O pacote npm não é um crate adicional desta tabela.
+`fiscalbr-ini` habilita por padrão as features `nfe`, `mdfe`, `nfse` e `nfse-mun`. `fiscalbr-xsd` habilita esquemas por feature e usa libxml. O cliente nacional NFS-e usa a feature opcional `national-client` e é experimental.
 
-### Recursos em evolução
-
-`calcularIbsCbs`, `conferirNfe` e `conferirNfse` são APIs experimentais quando expostas pelo binding. A presença em `master` não altera a versão publicada. Faturamento direto sem ST está na release 0.8.4; alterações posteriores de MEI e FCP-ST devem ser tratadas como `master` até nova release.
+Em `fiscalbr-nfse-mun` 0.1.6 e `fiscalbr-nfse-via` 0.1.3, a feature `client` é opcional e não está habilitada por padrão. Ela disponibiliza os clientes e provedores de transporte; os tipos e construtores locais disponíveis não exigem essa feature. Veja a [configuração para NFS-e](./nfse).

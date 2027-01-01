@@ -2,9 +2,9 @@ import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import Image from 'next/image';
 
 export const gitConfig = {
-  user: 'JoaoHenriqueBarbosa',
-  repo: 'fiscal-rs',
-  branch: 'master',
+  user: 'gladson',
+  repo: 'fiscal-rs-docs',
+  branch: 'main',
 };
 
 export function baseOptions(): BaseLayoutProps {
@@ -12,8 +12,8 @@ export function baseOptions(): BaseLayoutProps {
     nav: {
       title: (
         <>
-          <Image src="/logo.png" alt="fiscal-rs" width={24} height={24} />
-          fiscal-rs
+          <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logo.png`} alt="FiscalBR" width={24} height={24} />
+          FiscalBR
         </>
       ),
     },
@@ -25,15 +25,15 @@ export function baseOptions(): BaseLayoutProps {
       },
       {
         text: 'API Reference',
-        url: 'https://docs.rs/fiscal',
+        url: 'https://docs.rs/fiscalbr',
         external: true,
       },
       {
         text: 'crates.io',
-        url: 'https://crates.io/crates/fiscal',
+        url: 'https://crates.io/crates/fiscalbr',
         external: true,
       },
     ],
-    githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
+    githubUrl: `https://github.com/gladson/fiscal-rs`,
   };
 }
