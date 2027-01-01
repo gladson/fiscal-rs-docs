@@ -1,1 +1,7 @@
 specs/rtc-nfe-nfce/
+
+node_modules/
+.next/
+.source/
+out/
+*.tsbuildinfo

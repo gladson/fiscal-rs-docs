@@ -1,0 +1,36 @@
+---
+title: Documentos e limites
+description: Escopo dos pacotes fiscais
+---
+
+# Documentos e limites
+
+A release 0.8.6 reúne pacotes independentes; consulte a [matriz de pacotes](./package-matrix). Testes locais e validação XSD não comprovam autorização fiscal ou homologação por um serviço público.
+
+## NF-e e NFC-e
+
+`fiscalbr` exporta `fiscal::xml_builder`, `fiscal::certificate` e `fiscal::sefaz`. NF-e modelo 55 e NFC-e modelo 65 compartilham tipos, construção de XML, assinatura A1, QR Code e recursos SEFAZ. Consulte [primeiros passos](./getting-started) e verifique ambiente, UF, credenciais e serviço antes da transmissão. A conferência criptográfica de assinatura não valida a cadeia de confiança.
+
+## CT-e e MDF-e
+
+`fiscalbr-cte` (`fiscal_cte`) exporta `build_cte_xml`, além de construtores para CT-e OS, GTV-e e BP-e. O CT-e usa leiaute 4.00. Não se deve pressupor que os serviços de transmissão de todos os modelos estejam disponíveis.
+
+`fiscalbr-mdfe` (`fiscal_mdfe`) oferece `build_mdfe_xml`, `parse_mdfe_xml`, QR Code, protocolos e eventos do MDF-e 3.00, com quatro modais. O cliente SVRS é experimental; verificar serviços e ambientes antes do uso.
+
+## NFS-e
+
+`fiscalbr-nfse` (`fiscal_nfse`) contém DPS nacional 1.01, tipos e construção 1.02, eventos e parser. O cliente nacional opcional `national-client` é experimental. `fiscalbr-nfse-mun` oferece provedores municipais e catálogo: consulte capacidades, URL e autenticação por município. A maioria dos perfis foi testada com servidores simulados, sem validação com certificado real no serviço governamental. Existem proteções de homologação com `endpoint_override` para determinados provedores e operações; confira o README do pacote.
+
+`fiscalbr-nfse-via` é experimental, sem validação no Ambiente Nacional. O XML é gerado sem assinatura, rotas do cliente aguardam confirmação e a manifestação é recusada pelo XSD publicado; consultas por NSU, download e alíquota do trecho não estão implementadas.
+
+## IBS/CBS, INI e PDF
+
+`fiscalbr-ibscbs` calcula e confere tributos em inteiros, sem acesso à rede ou geração de XML; sua API é experimental. O chamador fornece a base de cálculo, exceto a fórmula disponível para NFS-e nacional. Regras fiscais dependem da versão e vigência.
+
+`fiscalbr-ini` lê NF-e/NFC-e, MDF-e, NFS-e nacional ou municipal e eventos pelas features correspondentes. Campos desconhecidos e precisão excedente são erros; conversões XML delegam aos construtores próprios. Não oferece parser INI de CT-e.
+
+`fiscalbr-pdf` gera DANFE, DANFCE, DAMDFE e DANFSe a partir de XML, sem acesso à rede. Não valida esquema, assinatura nem situação na SEFAZ; use preferencialmente XML autorizado e protocolo.
+
+## Leitura e validação
+
+Há parsers distintos para NF-e no core, MDF-e e NFS-e nos respectivos crates, retorno SOAP em SEFAZ, TXT no core e INI no crate próprio. `fiscalbr-xsd` habilita esquemas com features e usa `libxml`; a validação estrutural não substitui a validação de negócio nem uma autorização.

@@ -1,11 +1,11 @@
 ---
 title: Newtypes e Validação em Tempo de Compilação
-description: Como o fiscal-rs usa newtypes para aplicar a filosofia "parse, don't validate" — garantindo que valores fiscais como CNPJ, NCM, CFOP e GTIN sejam validados na construção e impossíveis de corromper depois.
+description: Como o FiscalBR usa newtypes para aplicar a filosofia "parse, don't validate" — garantindo que valores fiscais como CNPJ, NCM, CFOP e GTIN sejam validados na construção e impossíveis de corromper depois.
 ---
 
 ## Filosofia: Parse, don't validate
 
-O fiscal-rs segue o princípio **"parse, don't validate"** (analise, não valide). A ideia central é:
+O FiscalBR segue o princípio **"parse, don't validate"** (analise, não valide). A ideia central é:
 
 > Em vez de validar dados repetidamente ao longo do código, **analise-os uma única vez** na fronteira do sistema e encapsule o resultado em um tipo que **garante a validade por construção**.
 

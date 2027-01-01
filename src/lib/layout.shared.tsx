@@ -12,7 +12,7 @@ export function baseOptions(): BaseLayoutProps {
     nav: {
       title: (
         <>
-          <Image src="/logo.png" alt="FiscalBR" width={24} height={24} />
+          <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logo.png`} alt="FiscalBR" width={24} height={24} />
           FiscalBR
         </>
       ),

@@ -1,6 +1,6 @@
 ---
 title: Assinatura Digital (Deep Dive)
-description: Guia aprofundado sobre o processo de assinatura XML-DSig no fiscal-rs -- carregamento de PFX, canonicalização C14N, construção do SignedInfo e assinatura RSA-SHA1.
+description: Guia aprofundado sobre o processo de assinatura XML-DSig no FiscalBR -- carregamento de PFX, canonicalização C14N, construção do SignedInfo e assinatura RSA-SHA1.
 ---
 
 Notas fiscais eletrônicas brasileiras (NF-e / NFC-e) exigem assinatura digital com certificado A1 e-CNPJ no padrão **XML-DSig** (XML Digital Signature). O crate `fiscal-crypto` implementa todo o processo: extração de chaves do PFX, canonicalização C14N, hash SHA-1, assinatura RSA-SHA1, e montagem do bloco `<Signature>`.

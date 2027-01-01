@@ -5,6 +5,7 @@
     "": {
       "name": ".",
       "dependencies": {
+        "@orama/orama": "3.1.18",
         "@takumi-rs/image-response": "^0.71.7",
         "fumadocs-core": "16.6.16",
         "fumadocs-mdx": "14.2.9",

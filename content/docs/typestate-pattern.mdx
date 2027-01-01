@@ -1,6 +1,6 @@
 ---
 title: Padrão Typestate no InvoiceBuilder
-description: Como o fiscal-rs usa o padrão typestate para impedir em tempo de compilação que documentos fiscais sejam usados em estados inválidos — garantindo que XML só existe após build() e assinatura só após sign_with().
+description: Como o FiscalBR usa o padrão typestate para impedir em tempo de compilação que documentos fiscais sejam usados em estados inválidos — garantindo que XML só existe após build() e assinatura só após sign_with().
 ---
 
 ## O que é o padrão Typestate?
@@ -279,43 +279,7 @@ let signed = built.sign_with(|xml| {
 
 ## Exemplo completo
 
-```rust
-use fiscal_core::xml_builder::InvoiceBuilder;
-use fiscal_core::types::*;
-use fiscal_core::newtypes::{Cents, IbgeCode, Rate};
-
-// 1. Configurar emissor
-let issuer = IssuerData::new(
-    "12345678000199", "123456789", "Minha Empresa",
-    TaxRegime::SimplesNacional, "SP",
-    IbgeCode("3550308".to_string()), "Sao Paulo",
-    "Av Paulista", "1000", "Bela Vista", "01310100",
-);
-
-// 2. Configurar item
-let item = InvoiceItemData::new(
-    1, "1", "Produto A", "84715010", "5102", "UN",
-    2.0, Cents(1000), Cents(2000),
-    "102", Rate(0), Cents(0), "99", "99",
-);
-
-// 3. Fluxo completo com typestate
-let xml_assinado = InvoiceBuilder::new(
-        issuer,
-        SefazEnvironment::Homologation,
-        InvoiceModel::Nfce,
-    )
-    .series(1)
-    .invoice_number(1)
-    .add_item(item)
-    .payments(vec![PaymentData::new("01", Cents(2000))])
-    .build()?                                    // Draft → Built
-    .sign_with(|xml| Ok(xml.to_string()))?       // Built → Signed
-    .signed_xml()                                // &str
-    .to_string();
-
-// O compilador garantiu que cada etapa foi respeitada.
-```
+Veja o [exemplo completo de construção](./getting-started), compilado para a versão publicada.
 
 ## Comparação: sem typestate vs. com typestate
 
