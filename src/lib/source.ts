@@ -14,7 +14,7 @@ export function getPageImage(page: InferPageType<typeof source>) {
 
   return {
     segments,
-    url: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/og/docs/${segments.join('/')}`,
+    url: `${process.env.NEXT_PUBLIC_BASE_PATH || "/fiscal-rs-docs"}/og/docs/${segments.join('/')}`,
   };
 }
 
