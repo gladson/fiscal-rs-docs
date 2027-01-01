@@ -78,22 +78,16 @@ export type GCredPresIbsZfmData = {
 };
 ```
 
-A propriedade TypeScript é obrigatória e nullable por compatibilidade
-histórica; ela não deve ser trocada por uma propriedade opcional. A binding
-NAPI existente mantém `buildInvoice(config: any)` e
-`buildAndSignInvoice(config: any, privateKey: string, certificate: string)`.
-O `index.d.ts` NAPI não declara `GCredPresIbsZfmData`; não foi criada uma nova
-API tipada para isso. Um consumidor deve enviar o objeto camelCase e tratar a
-exceção NAPI quando a validação falhar:
+No pacote `@immensa3g/fiscalbr` 0.8.6, `buildInvoice` recebe `InvoiceBuildData`; o arquivo de tipos também exporta `GCredPresIbsZfmData`. Preencha os campos com dados válidos para o seu cenário e trate erros de validação:
 
 ```ts
-import { buildInvoice } from '@immensa3g/fiscalbr';
+import { buildInvoice, type InvoiceBuildData } from '@immensa3g/fiscalbr';
 
+declare const config: InvoiceBuildData; // fornecido pela aplicação
 try {
-  const result = buildInvoice(config); // config: any, formato InvoiceBuildData
+  const result = buildInvoice(config);
   console.log(result.xml, result.accessKey);
 } catch (error) {
-  // Exemplo observado: Required tax field "IS.vBCIS" is missing
   console.error(error);
 }
 ```
