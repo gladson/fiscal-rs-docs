@@ -55,7 +55,7 @@ export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): P
   return {
     title: page.data.title,
     description: page.data.description,
-    alternates: { canonical: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${page.url}/` },
+    alternates: { canonical: `${process.env.NEXT_PUBLIC_BASE_PATH || "/fiscal-rs-docs"}${page.url}/` },
     openGraph: {
       images: getPageImage(page).url,
     },

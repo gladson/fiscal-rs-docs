@@ -8,9 +8,10 @@ const inter = Inter({
 });
 
 const prefix = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const canonicalPrefix = process.env.NEXT_PUBLIC_BASE_PATH || "/fiscal-rs-docs";
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://fiscal-rs-docs.vercel.app"),
-  alternates: { canonical: `${prefix}/` },
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://gladson.github.io"),
+  alternates: { canonical: `${canonicalPrefix}/` },
   title: {
     default: 'FiscalBR',
     template: '%s | FiscalBR',
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'FiscalBR',
     description: 'Biblioteca Rust de alta performance para documentos fiscais brasileiros (NF-e / NFC-e)',
-    images: [{ url: `${prefix}/og-image.png`, width: 1200, height: 630 }],
+    images: [{ url: `${canonicalPrefix}/og-image.png`, width: 1200, height: 630 }],
     siteName: 'FiscalBR',
   },
 };
